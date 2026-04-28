@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nivora RP - Loja Oficial</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+    }header {
+  background: #1a1a1a;
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,255,204,0.15);
+}
+
+.card h2 {
+  color: #00ffcc;
+}
+
+.btn {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #00ffcc;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #00ccaa;
+}
+
+.cart {
+  position: fixed;
+  right: 10px;
+  top: 10px;
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #1a1a1a;
+  margin-top: 20px;
+  color: #888;
+}
+
+  </style>
+</head>
+<body><header>
+  Nivora RP - Loja Oficial
+</header><div class="cart">
+  <h3>Carrinho</h3>
+  <ul id="cartList"></ul>
+  <p>Total: R$ <span id="total">0</span></p>
+  <button class="btn" onclick="finalizar()">Finalizar Compra</button>
+</div><div class="container">  <div class="card">
+    <h2>Coins</h2>
+    <p>Pacote de Coins</p>
+    <button class="btn" onclick="addItem('Coins', 10)">Comprar R$10</button>
+  </div>  <div class="card">
+    <h2>VIPs</h2>
+    <p>VIP exclusivo servidor</p>
+    <button class="btn" onclick="addItem('VIP', 25)">Comprar R$25</button>
+  </div>  <div class="card">
+    <h2>Sócio</h2>
+    <p>Status Sócio</p>
+    <button class="btn" onclick="addItem('Sócio', 40)">Comprar R$40</button>
+  </div>  <div class="card">
+    <h2>Patrocinador</h2>
+    <p>Destaque máximo</p>
+    <button class="btn" onclick="addItem('Patrocinador', 70)">Comprar R$70</button>
+  </div>  <div class="card">
+    <h2>Cash</h2>
+    <p>Dinheiro in-game</p>
+    <button class="btn" onclick="addItem('Cash', 15)">Comprar R$15</button>
+  </div>  <div class="card">
+    <h2>Carro de Inv</h2>
+    <p>Veículo exclusivo</p>
+    <button class="btn" onclick="addItem('Carro Inv', 50)">Comprar R$50</button>
+  </div></div><footer>
+  © 2026 Nivora RP - Todos os direitos reservados
+</footer><script>
+let cart = [];
+let total = 0;
+
+function addItem(name, price) {
+  cart.push({name, price});
+  total += price;
+  update
